@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-pt="Lynvo — Controle financeiro pessoal simples e offline">Lynvo — Simple offline budgeting and expense tracking</title>
+<meta name="description" content="See what’s left each month. Track income, expenses, bills and installments offline, with no ads or bank connection." data-pt="Saiba quanto sobra no seu mês. Organize receitas, gastos, contas e parcelas com o Lynvo. Funciona offline, sem anúncios e sem conectar seu banco.">
+<link rel="canonical" href="https://matheusdepaula.github.io/lynvo/">
+<!-- Search Console: inserir aqui a meta tag de verificação fornecida pelo Google. -->
+<link rel="icon" href="./assets/logo.svg">
+<link rel="stylesheet" href="./assets/style.css">
+<script src="./assets/site.js" defer></script>
+</head>
+<body id="topo">
+<a class="skip" href="#conteudo"><span data-pt="Pular para o conteúdo">Skip to content</span></a>
+<header><div class="wrap row"><a class="logo" href="#topo"><span class="mark" aria-hidden="true">L</span>Lynvo</a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="nav"><a href="#recursos"><span data-pt="Recursos">Features</span></a><a href="#projecao"><span data-pt="Projeção">Forecast</span></a><a href="#lynvo-pro">Lynvo Pro</a><a href="#suporte"><span data-pt="Suporte">Support</span></a><a href="https://matheusdepaula.github.io/lynvo-privacy/"><span data-pt="Privacidade">Privacy</span></a></nav>
+<select id="language" aria-label="Language">
+<option value="en" lang="en">EN</option>
+<option value="pt-BR" lang="pt-BR">PT-BR</option>
+</select>
+<button id="theme" aria-label="Dark theme" aria-pressed="false"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a8 8 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+<a class="btn" href="#baixar"><svg class="download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-pt="Baixar">Download</span></a>
+</div></header>
+<main id="conteudo">
+<section class="hero wrap split">
+<div class="intro">
+<div class="badge">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 2l20 20M7 7Q6 8 5.7 10A4.6 4.6 0 0 0 6 19h13M10 5a7 7 0 0 1 9 5 4.6 4.6 0 0 1 2.7 7.1"/></svg>
+<span data-pt="Offline, sem cadastro e sem anúncios">Offline, no sign-up, no ads</span>
+</div>
+<h1><span data-pt="Saiba quanto">See what’s</span> <em><span data-pt="sobra">left</span></em><br> <span data-pt="no seu mês.">each month.</span></h1>
+<p><span data-pt="Organize receitas, gastos, contas e parcelas em um só lugar. Você registra tudo manualmente, sem precisar conectar seu banco.">Track income, expenses, bills and installments in one place. Enter transactions manually without linking your bank account.</span></p>
+<div class="actions">
+<a class="btn" href="https://apps.apple.com/br/app/lynvo-controle-financeiro/id6769562583"><svg aria-hidden="true" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M17 1c0 3-2 5-5 5 0-3 2-5 5-5ZM21 8c-5 3-3 8 1 9-2 5-4 6-5.5 6s-2.5-1-4.5-1-3 1-4.5 1C4 23-2 10 5 7c3-2 5 0 7 0s5-3 9 1Z"/></svg><span><small><span data-pt="Baixar na">Download on the</span></small>App Store</span></a>
+<button type="button" class="btn" disabled aria-label="Get it on Google Play (link not yet available)" title="Google Play link not yet available"><svg aria-hidden="true" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M3 2.3v19.4L12.7 12ZM4.3 1.5 14 11.1l3-3ZM4.3 22.5 17 15.9l-3-3ZM15 12l3.3 3.2 3.5-1.9q1.6-1.3 0-2.6l-3.5-1.9Z"/></svg><span><small><span data-pt="Baixar no">Get it on</span></small>Google Play</span></button>
+</div>
+</div>
+<div class="demo panel">
+<div class="row date"><svg class="calendar" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3ZM7 3v5m10-5v5M3 11h18"/></svg> <span data-pt="Junho 2026">June 2026</span>
+<button id="privacy"><svg class="off" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5q8-2 13 7l-3 4M5 8l-3 4q5 9 14 7"/></svg><svg class="eye" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Hide amounts</span></button></div>
+<div class="balance"><span data-pt="Saldo do mês">Monthly balance</span> <svg class="wallet" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 8V6H5a2 2 0 0 1 0-4h13v4M3 4v14q0 2 2 2h15v-4M22 10h-6a3 3 0 0 0 0 6h6Z"/></svg>
+<strong><span data-pt="R$ 4.280,50" data-value>$4,280.50</span></strong>
+<div class="stats"><div><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg> <span data-pt="Receitas">Income</span><b><span data-pt="R$ 8.450,00" data-value>$8,450.00</span></b></div><div><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg> <span data-pt="Gastos">Expenses</span><b><span data-pt="R$ 4.169,50" data-value>$4,169.50</span></b></div></div>
+</div>
+<div class="row total"><span data-pt="Uso do orçamento">Monthly budget</span> <span data-pt="R$ 5.600,00" data-value>$5,600.00</span></div>
+<small data-graph><span data-pt="74% do planejado no mês">74% of this month’s budget used</span></small>
+<div class="item purple"><span class="ico"><svg class="home" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3Z"/></svg></span><div><div class="row"><span data-pt="Moradia">Housing</span><span data-pt="R$ 1.850 / R$ 2.000" data-value>$1,850 / $2,000</span></div><div data-graph class="track"><div style="width:92.5%"></div></div></div></div>
+<div class="item orange"><span class="ico"><svg class="cart" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></span><div><div class="row"><span data-pt="Mercado">Groceries</span><span data-pt="R$ 1.120 / R$ 1.200" data-value>$1,120 / $1,200</span></div><div data-graph class="track"><div style="width:93.33%"></div></div></div></div>
+<div class="item red"><span class="ico"><svg class="car" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17v-6l3-7h12l3 7v6H3ZM3 11h18M5 17v3M19 17v3M7 14h1m8 0h1"/></svg></span><div><div class="row"><span data-pt="Transporte">Transport</span><span data-pt="R$ 680 / R$ 550" data-value>$680 / $550</span></div><div data-graph class="track"><div style="width:100%"></div></div></div></div>
+
+<div class="caption"><span data-pt="Demonstração com dados fictícios">Demo with sample data</span></div>
+</div>
+</section>
+<section id="projecao" class="band"><div class="wrap split">
+<div><div class="label"><svg class="trend" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18l7-7 4 4L22 6m-7 0h7v7"/></svg> <span data-pt="Projeção mensal">Monthly forecast</span></div>
+<h2><span data-pt="Quanto vai sobrar nos próximos meses?">How much will you have left in the coming months?</span></h2>
+<p data-graph><span data-pt="Em junho,">In June,</span> <b><span data-pt="49,3% da renda">49.3% of your income</span></b> <span data-pt="já está comprometida. A margem estimada é de">is already spoken for. That leaves an estimated</span> <b><span data-pt="R$ 4.280,50">$4,280.50</span></b>.</p>
+<p><span data-pt="Para os próximos meses, o Lynvo desconta as contas recorrentes e as parcelas das receitas habituais. Gastos do dia a dia ainda podem reduzir essa margem.">For the months ahead, Lynvo subtracts recurring bills and installments from your regular income. Everyday spending can still reduce what’s left.</span></p></div>
+<div class="panel chart"><h3><span data-pt="Margem estimada">Estimated amount left</span></h3><small><span data-pt="Junho a novembro de 2026">June to November 2026</span></small>
+<div data-graph><div class="bars"><div><b><span data-pt="4.280,50">4,280.50</span></b><div style="height:133.765625px"></div>Jun</div>
+<div><b><span data-pt="2.850,00">2,850.00</span></b><div style="height:89.0625px"></div>Jul</div>
+<div><b><span data-pt="3.260,00">3,260.00</span></b><div style="height:101.875px"></div><span data-pt="Ago">Aug</span></div>
+<div><b><span data-pt="3.700,00">3,700.00</span></b><div style="height:115.625px"></div><span data-pt="Set">Sep</span></div>
+<div><b><span data-pt="3.850,00">3,850.00</span></b><div style="height:120.3125px"></div><span data-pt="Out">Oct</span></div>
+<div><b><span data-pt="4.400,00">4,400.00</span></b><div style="height:137.5px"></div>Nov</div>
+</div><div class="caption"><span data-pt="Valores em reais · Dados fictícios">Amounts in US dollars · Sample data</span></div></div>
+<div class="masked" hidden>••••</div></div>
+</div></section>
+<section id="recursos" class="wrap split">
+<div><div class="label"><svg class="wallet" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 8V6H5a2 2 0 0 1 0-4h13v4M3 4v14q0 2 2 2h15v-4M22 10h-6a3 3 0 0 0 0 6h6Z"/></svg> <span data-pt="Contas e orçamento">Bills and budgets</span></div>
+<h2><span data-pt="O que ainda falta pagar?">Which bills are still due?</span></h2>
+<p><span data-pt="Confira os vencimentos e veja quais contas já foram pagas. Se você registrou as compras no cartão, pagar a fatura não soma os gastos de novo.">Check due dates and see which bills you’ve paid. If you’ve already logged your credit card purchases, paying the bill won’t count them twice.</span></p>
+<h3><span data-pt="Limites por categoria">Category limits</span></h3>
+<p><span data-pt="Defina um orçamento para cada categoria. No">Set a budget for each category. In the</span> <a href="#topo"><span data-pt="exemplo de junho">June example</span></a><span data-pt=", o transporte passou do limite, mas ainda sobra espaço para o mercado.">, transport is over budget, but there’s still room for groceries.</span></p></div>
+<div class="panel bills"><h3><span data-pt="Contas de junho">June bills</span></h3><div class="item"><span class="ico"><svg class="home" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3Z"/></svg></span><div class="row"><div><span data-pt="Aluguel">Rent</span><small><span data-pt="Vence em 05/06">Due Jun 5</span></small></div><div><span data-pt="R$ 1.850,00" data-value>$1,850.00</span><small class="Pago"><span data-pt="Pago">Paid</span></small></div></div></div>
+<div class="item"><span class="ico"><svg class="wifi" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5 12q7-6 14 0M9 16q3-3 6 0M12 20h.1"/></svg></span><div class="row"><div>Internet<small><span data-pt="Vence em 12/06">Due Jun 12</span></small></div><div><span data-pt="R$ 119,50" data-value>$119.50</span><small class="Pendente"><span data-pt="Pendente">Pending</span></small></div></div></div>
+<div class="item"><span class="ico"><svg class="card" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM2 10h20M6 15h3"/></svg></span><div class="row"><div><span data-pt="Fatura do cartão">Credit card bill</span><small><span data-pt="Vence em 20/06">Due Jun 20</span></small></div><div><span data-pt="R$ 1.800,00" data-value>$1,800.00</span><small class="Pendente"><span data-pt="Pendente">Pending</span></small></div></div></div>
+<div class="caption"><span data-pt="Demonstração com dados fictícios">Demo with sample data</span></div></div>
+</section>
+<section id="lynvo-pro" class="band"><div class="wrap split">
+<div><h2 data-pt="Seu dinheiro, seu controle.">Your money, your control.</h2><p><span data-pt="O essencial é gratuito. Acompanhe seu saldo, organize contas e parcelas, defina orçamentos e consulte a projeção mensal.">The essentials are free. Track your balance, manage bills and installments, set budgets and see your monthly forecast.</span></p><div class="actions" id="baixar">
+<a class="btn" href="https://apps.apple.com/br/app/lynvo-controle-financeiro/id6769562583"><svg aria-hidden="true" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M17 1c0 3-2 5-5 5 0-3 2-5 5-5ZM21 8c-5 3-3 8 1 9-2 5-4 6-5.5 6s-2.5-1-4.5-1-3 1-4.5 1C4 23-2 10 5 7c3-2 5 0 7 0s5-3 9 1Z"/></svg><span><small><span data-pt="Baixar na">Download on the</span></small>App Store</span></a>
+<button type="button" class="btn" disabled aria-label="Get it on Google Play (link not yet available)" title="Google Play link not yet available"><svg aria-hidden="true" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M3 2.3v19.4L12.7 12ZM4.3 1.5 14 11.1l3-3ZM4.3 22.5 17 15.9l-3-3ZM15 12l3.3 3.2 3.5-1.9q1.6-1.3 0-2.6l-3.5-1.9Z"/></svg><span><small><span data-pt="Baixar no">Get it on</span></small>Google Play</span></button>
+</div></div>
+<div class="panel pro"><h3>Lynvo Pro</h3><p><span data-pt="Compra única, sem assinatura.">One-time purchase. No subscription.</span></p>
+<ul><li><svg class="check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-pt="Categorias personalizadas">Custom categories</span></li><li><svg class="check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-pt="Lembretes de pagamento">Payment reminders</span></li><li><svg class="check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-pt="Exportação de dados">Data export</span></li><li><svg class="check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-pt="Sincronização via iCloud (somente em dispositivos Apple)">iCloud sync (Apple devices only)</span></li></ul></div>
+</div></section>
+<section class="wrap help">
+  <div id="suporte">
+    <h2 data-pt="Suporte do Lynvo">Lynvo support</h2>
+    <p data-pt="Precisa de ajuda com o app ou com a sua compra do Lynvo Pro?">Need help with the app or your Lynvo Pro purchase?</p>
+    <a href="mailto:lynvoapp@gmail.com">lynvoapp@gmail.com</a>
+  </div>
+  <div id="privacidade">
+    <h2 data-pt="Política de privacidade">Privacy policy</h2>
+    <p data-pt="Saiba como o Lynvo armazena e protege seus dados.">Learn how Lynvo stores and protects your data.</p>
+    <a href="https://matheusdepaula.github.io/lynvo-privacy/" data-pt="Ler política completa">Read the full policy</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap row">
+    <div class="identity"><a class="logo" href="#topo"><span class="mark" aria-hidden="true">L</span>Lynvo</a><span data-pt="• Controle financeiro pessoal">• Personal finance</span></div>
+    <div class="links">
+      <a href="#recursos" data-pt="Recursos">Features</a>
+      <a href="#lynvo-pro">Lynvo Pro</a>
+      <a href="#suporte" data-pt="Suporte">Support</a>
+      <a href="#privacidade" data-pt="Privacidade">Privacy</a>
+    </div>
+  </div>
+</footer>
+</body></html>
