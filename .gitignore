@@ -1,2 +1,5 @@
 .DS_Store
 /preview/
+/.local-backups/
+/node_modules/
+/test-results/

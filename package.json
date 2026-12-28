@@ -1,0 +1,13 @@
+{
+  "name": "lynvo-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The independent, static Lynvo website",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}
