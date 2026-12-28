@@ -14,6 +14,9 @@ for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
 }
 assert(html.startsWith('<!doctype html>\n<html lang="en">'));
 assert(html.includes('https://matheusdepaula.github.io/lynvo-privacy/pt-br.html'));
+assert(html.includes('https://matheusdepaula.github.io/lynvo-privacy/es.html'));
+assert(html.includes('<option value="es" lang="es">ES</option>'));
+assert.equal((html.match(/\bdata-pt="/g) || []).length, (html.match(/\bdata-es="/g) || []).length, 'Every translated string needs Spanish copy');
 assert.equal((html.match(/https:\/\/apps\.apple\.com\/br\/app\/lynvo-controle-financeiro\/id6769562583/g) || []).length, 3);
 assert(!html.includes('play.google.com'), 'Keep Android coming soon until its public link is confirmed');
 assert(!/cdn\.tailwindcss|@import|fonts\.googleapis/.test(html));

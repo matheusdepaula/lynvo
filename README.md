@@ -18,7 +18,7 @@ Abra a [prévia local](http://127.0.0.1:8174/lynvo/). Ela usa o mesmo subdiretó
 
 ## Estrutura
 
-- `src/index.html`: conteúdo, traduções para pt-BR e metadados.
+- `src/index.html`: conteúdo, traduções para pt-BR e espanhol e metadados.
 - `src/assets/`: estilos, scripts, ícones e fonte Nunito com sua licença OFL.
 - `config/site.json`: URL pública e token opcional do Google Search Console.
 - `scripts/build.mjs`: gera os arquivos estáticos e compila/minifica o CSS.
@@ -31,9 +31,9 @@ Edite os arquivos de `src/` e execute `npm run build`. Inclua as fontes e a saí
 
 ## Conteúdo e comportamento
 
-O site apresenta Dashboard, Projeção mensal, Contas, Orçamento e Lynvo Pro. As interfaces demonstrativas são feitas em HTML com dados fictícios. Os valores em reais e dólares são exemplos independentes, sem conversão cambial.
+O site apresenta Dashboard, Projeção mensal, Contas, Orçamento e Lynvo Pro. As interfaces demonstrativas são feitas em HTML com dados fictícios. Os valores em reais e dólares são exemplos independentes, sem conversão cambial. As demonstrações em inglês e espanhol usam os mesmos exemplos em USD, com formatação monetária en-US/es-US; português usa BRL. Os nomes dos meses e demais textos seguem o idioma selecionado.
 
-O idioma padrão é inglês. A preferência principal do navegador ativa pt-BR quando começa com `pt`. A seleção manual de idioma prevalece. O tema acompanha o sistema até uma escolha manual. Essas preferências ficam salvas localmente como `lynvo-language` e `lynvo-theme`; os controles também funcionam quando o armazenamento está bloqueado.
+O idioma padrão é inglês. A preferência principal do navegador ativa pt-BR quando começa com `pt` e espanhol quando começa com `es`. O seletor oferece EN, PT-BR e ES e mantém a escolha entre visitas. A política de privacidade abre no idioma selecionado, preservando as três URLs existentes. A seleção manual de idioma prevalece. O tema acompanha o sistema até uma escolha manual. Essas preferências ficam salvas localmente como `lynvo-language` e `lynvo-theme`; os controles também funcionam quando o armazenamento está bloqueado.
 
 O controle de privacidade substitui valores por `••••` em todas as demonstrações e oculta percentuais, gráficos e a tabela da projeção da apresentação e da árvore de acessibilidade. A privacidade permanece ativa ao trocar o idioma ou o mês.
 
@@ -59,7 +59,7 @@ node scripts/check-browser.mjs
 
 Se o Playwright já estiver instalado em outro local, a variável `PLAYWRIGHT_MODULE` pode apontar para seu módulo. Use `PREVIEW_URL` para testar outro endereço.
 
-A suíte cobre 320, 390, 768, 1024 e 1440 px, inglês e pt-BR, temas claro e escuro, seleção dos seis meses, privacidade na árvore de acessibilidade, teclado, persistência e alternativas sem JavaScript ou armazenamento. Capturas e relatório são gerados em `test-results/`, ignorado pelo Git.
+A suíte cobre 320, 390, 768, 1024 e 1440 px, inglês, pt-BR e espanhol, temas claro e escuro, seleção dos seis meses, privacidade na árvore de acessibilidade, teclado, persistência e alternativas sem JavaScript ou armazenamento. Capturas e relatório são gerados em `test-results/`, ignorado pelo Git.
 
 ## Publicação
 

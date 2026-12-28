@@ -25,6 +25,13 @@ const labels = {
     dashboard: 'Demonstração do Dashboard com dados fictícios', forecast: 'Demonstração da projeção mensal com dados fictícios',
     bills: 'Demonstração de Contas com dados fictícios', budget: 'Demonstração de Orçamento com dados fictícios',
     months: 'Mês da projeção', help: 'Suporte e privacidade', ratio: 'da renda'
+  },
+  es: {
+    hide: 'Ocultar importes', show: 'Mostrar importes', theme: 'Tema oscuro', language: 'Idioma',
+    openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', navigation: 'Navegación principal',
+    dashboard: 'Demostración del Dashboard con datos ficticios', forecast: 'Demostración de la proyección mensual con datos ficticios',
+    bills: 'Demostración de Cuentas con datos ficticios', budget: 'Demostración de Presupuesto con datos ficticios',
+    months: 'Mes de la proyección', help: 'Soporte y privacidad', ratio: 'de los ingresos'
   }
 };
 const sampleMonths = [
@@ -44,8 +51,13 @@ try {
   chosenTheme = localStorage.getItem('lynvo-theme');
 } catch { /* The site works when storage is unavailable. */ }
 if (!['light', 'dark'].includes(chosenTheme)) chosenTheme = null;
-if (!['en', 'pt-BR'].includes(savedLanguage)) savedLanguage = null;
-const browserLanguage = () => /^pt(-|$)/i.test(navigator.languages?.[0] || navigator.language) ? 'pt-BR' : 'en';
+if (!['en', 'pt-BR', 'es'].includes(savedLanguage)) savedLanguage = null;
+const browserLanguage = () => {
+  const preferred = navigator.languages?.[0] || navigator.language || 'en';
+  if (/^pt(-|$)/i.test(preferred)) return 'pt-BR';
+  if (/^es(-|$)/i.test(preferred)) return 'es';
+  return 'en';
+};
 language.value = savedLanguage || browserLanguage();
 function save(key, value) { try { localStorage.setItem(key, value); } catch {} }
 function setTheme(dark) {
@@ -63,8 +75,10 @@ theme.addEventListener('click', () => {
 function renderForecast() {
   const locale = language.value;
   const copy = labels[locale];
-  const money = new Intl.NumberFormat(locale, { style: 'currency', currency: locale === 'pt-BR' ? 'BRL' : 'USD' });
-  const percent = new Intl.NumberFormat(locale, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  // Spanish and English demos use the same USD examples; Portuguese uses BRL examples.
+  const numberLocale = locale === 'es' ? 'es-US' : locale;
+  const money = new Intl.NumberFormat(numberLocale, { style: 'currency', currency: locale === 'pt-BR' ? 'BRL' : 'USD' });
+  const percent = new Intl.NumberFormat(numberLocale, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const monthName = index => {
     const name = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, index + 5, 1)));
     return name.charAt(0).toUpperCase() + name.slice(1);
@@ -95,11 +109,14 @@ function renderForecast() {
   document.querySelector('#forecast-table').replaceChildren(...rows);
 }
 function render() {
-  const pt = language.value === 'pt-BR';
-  const copy = labels[language.value];
-  root.lang = language.value;
+  const locale = language.value;
+  const copy = labels[locale];
+  root.lang = locale;
   root.classList.toggle('private', masked);
-  for (const { el, key, en, amount } of translations) el[key] = masked && amount ? '••••' : (pt ? el.dataset.pt : en);
+  for (const { el, key, en, amount } of translations) {
+    const translated = locale === 'pt-BR' ? el.dataset.pt : locale === 'es' ? el.dataset.es : en;
+    el[key] = masked && amount ? '••••' : translated;
+  }
   language.setAttribute('aria-label', copy.language);
   theme.setAttribute('aria-label', copy.theme);
   theme.title = copy.theme;
@@ -108,11 +125,14 @@ function render() {
   for (const id of ['dashboard', 'forecast', 'bills', 'budget']) document.querySelector(`#${id}-preview`).setAttribute('aria-label', copy[id]);
   document.querySelector('.month-picker').setAttribute('aria-label', copy.months);
   document.querySelector('.help').setAttribute('aria-label', copy.help);
-  document.querySelector('meta[property="og:locale"]').content = pt ? 'pt_BR' : 'en_US';
-  document.querySelector('meta[property="og:locale:alternate"]').content = pt ? 'en_US' : 'pt_BR';
-  // Preserve the existing policy URL for every language. It remains a separate site.
+  const socialLocales = { en: 'en_US', 'pt-BR': 'pt_BR', es: 'es_ES' };
+  document.querySelector('meta[property="og:locale"]').content = socialLocales[locale];
+  const alternatives = Object.values(socialLocales).filter(value => value !== socialLocales[locale]);
+  document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((meta, i) => { meta.content = alternatives[i]; });
+  // Keep existing policy pages and match the language selected on the landing page.
   document.querySelectorAll('a[href*="lynvo-privacy/"]').forEach(link => {
-    link.href = 'https://matheusdepaula.github.io/lynvo-privacy/pt-br.html';
+    link.href = locale === 'pt-BR' ? link.dataset.ptHref : locale === 'es' ? link.dataset.esHref
+      : 'https://matheusdepaula.github.io/lynvo-privacy/index.html';
   });
   document.querySelectorAll('[data-graph]').forEach(el => { el.hidden = masked; });
   privacy.setAttribute('aria-pressed', String(masked));

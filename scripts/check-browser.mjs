@@ -7,7 +7,7 @@ await mkdir('test-results', { recursive: true });
 const results = [];
 const failures = [];
 try {
-  for (const locale of ['en-US', 'pt-BR']) {
+  for (const locale of ['en-US', 'pt-BR', 'es-ES']) {
     for (const colorScheme of ['light', 'dark']) {
       for (const width of [320, 390, 768, 1024, 1440]) {
         const context = await browser.newContext({ locale, colorScheme, viewport: { width, height: 900 }, reducedMotion: 'reduce' });
@@ -16,14 +16,21 @@ try {
         page.on('response', response => { if (response.status() >= 400) failures.push(`${response.status()} ${response.url()}`); });
         await page.goto(base);
         await page.evaluate(() => document.fonts.ready);
-        const lang = locale === 'pt-BR' ? 'pt-BR' : 'en';
+        const lang = locale === 'pt-BR' ? 'pt-BR' : locale.startsWith('es') ? 'es' : 'en';
         assert.equal(await page.locator('html').getAttribute('lang'), lang);
         assert.equal(await page.locator('html').getAttribute('data-theme'), colorScheme);
         assert.equal(await page.locator('#language').inputValue(), lang);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Horizontal overflow at ${locale}/${colorScheme}/${width}`);
         assert(await page.evaluate(() => document.fonts.check('16px Nunito')));
         assert.equal(await page.locator('.store-soon').count(), 2);
-        assert.equal(await page.locator('a[href*="lynvo-privacy/"]').getAttribute('href'), 'https://matheusdepaula.github.io/lynvo-privacy/pt-br.html');
+        const policyPage = { en: 'index.html', 'pt-BR': 'pt-br.html', es: 'es.html' };
+        assert.equal(await page.locator('a[href*="lynvo-privacy/"]').getAttribute('href'), `https://matheusdepaula.github.io/lynvo-privacy/${policyPage[lang]}`);
+        if (lang === 'es') {
+          assert.equal(await page.locator('title').innerText(), 'Lynvo — Finanzas personales, simples y sin conexión');
+          assert.equal(await page.locator('#nav').getAttribute('aria-label'), 'Navegación principal');
+          assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+          assert(await page.locator('[data-es]').evaluateAll(nodes => nodes.every(el => (el.tagName === 'META' ? el.content : el.textContent) === el.dataset.es)));
+        }
         for (let i = 0; i < 6; i++) {
           await page.locator(`[data-month="${i}"]`).click();
           assert.equal(await page.locator('[data-month][aria-pressed="true"]').count(), 1);
@@ -36,9 +43,13 @@ try {
         assert(await page.locator('[data-value]').evaluateAll(nodes => nodes.every(node => node.textContent === '••••')));
         assert(await page.locator('[data-graph]').evaluateAll(nodes => nodes.every(node => node.hidden && getComputedStyle(node).display === 'none')));
         const maskedAX = await page.locator('body').ariaSnapshot();
-        assert(!/\d+[.,]?\d*%|\$[\d]|R\$\s*[\d]|4,280|4\.280|View all six|Ver os valores/.test(maskedAX), `Sensitive numbers in accessibility tree at ${locale}/${width}`);
-        await page.locator('#language').selectOption(lang === 'en' ? 'pt-BR' : 'en');
-        assert(await page.locator('[data-value]').evaluateAll(nodes => nodes.every(node => node.textContent === '••••')));
+        assert(!/\d+[.,]?\d*%|\$[\d]|R\$\s*[\d]|4,280|4\.280|View all six|Ver os valores|Ver los importes/.test(maskedAX), `Sensitive numbers in accessibility tree at ${locale}/${width}`);
+        for (const next of ['en', 'pt-BR', 'es']) {
+          await page.locator('#language').selectOption(next);
+          assert(await page.locator('[data-value]').evaluateAll(nodes => nodes.every(node => node.textContent === '••••')));
+          const translatedAX = await page.locator('body').ariaSnapshot();
+          assert(!/\d+[.,]?\d*%|\$[\d]|R\$\s*[\d]|4,280|4\.280/.test(translatedAX));
+        }
         await page.locator('[data-month="2"]').click();
         assert.equal(await page.locator('[data-forecast="margin"]').innerText(), '••••');
         await page.locator('#language').selectOption(lang);
@@ -96,18 +107,28 @@ try {
   assert(await fallback.locator('#nav').isVisible());
   assert.equal(await fallback.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   await noJS.close();
-  const noStorage = await browser.newContext({ locale: 'pt-PT', colorScheme: 'dark', viewport: { width: 390, height: 844 } });
-  await noStorage.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } }));
-  const blocked = await noStorage.newPage();
-  await blocked.goto(base);
-  assert.equal(await blocked.locator('html').getAttribute('lang'), 'pt-BR');
-  await blocked.locator('#privacy').click();
-  assert.equal(await blocked.locator('[data-forecast="margin"]').innerText(), '••••');
-  await blocked.locator('#language').selectOption('en');
-  assert.equal(await blocked.locator('html').getAttribute('lang'), 'en');
-  await noStorage.close();
+  for (const [locale, expected] of [['pt-PT', 'pt-BR'], ['es-MX', 'es'], ['fr-FR', 'en']]) {
+    const noStorage = await browser.newContext({ locale, colorScheme: 'dark', viewport: { width: 390, height: 844 } });
+    await noStorage.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } }));
+    const blocked = await noStorage.newPage();
+    await blocked.goto(base);
+    assert.equal(await blocked.locator('html').getAttribute('lang'), expected);
+    await blocked.locator('#privacy').click();
+    assert.equal(await blocked.locator('[data-forecast="margin"]').innerText(), '••••');
+    await blocked.locator('#language').selectOption('es');
+    assert.equal(await blocked.locator('html').getAttribute('lang'), 'es');
+    await noStorage.close();
+  }
+  // A Spanish preference saved by the support/privacy sites is shared on this origin.
+  const storedSpanish = await browser.newContext({ locale: 'pt-BR' });
+  await storedSpanish.addInitScript(() => localStorage.setItem('lynvo-language', 'es'));
+  const savedPage = await storedSpanish.newPage();
+  await savedPage.goto(base);
+  assert.equal(await savedPage.locator('html').getAttribute('lang'), 'es');
+  assert.equal(await savedPage.locator('#language').inputValue(), 'es');
+  await storedSpanish.close();
   assert.deepEqual(failures, []);
-  const report = { base, results, checks: ['20 viewport/locale/theme combinations', '6 forecast selections in every combination', 'Privacy including accessibility snapshots and language changes', 'Keyboard skip, menu, Escape and anchor focus', 'Manual language/theme persistence', 'No JavaScript fallback', 'Blocked storage fallback, pt-PT detection', 'No browser errors or missing assets'] };
+  const report = { base, results, checks: ['30 viewport/locale/theme combinations', '6 forecast selections in every combination', 'Spanish copy and accessible labels', 'Privacy including accessibility snapshots across all three languages', 'Keyboard skip, menu, Escape and anchor focus', 'Manual language/theme persistence and shared Spanish preference', 'No JavaScript fallback', 'Blocked storage fallback for pt-PT, es-MX and English fallback', 'No browser errors or missing assets'] };
   await writeFile('test-results/report.json', JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
 } finally { await browser.close(); }
